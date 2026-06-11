@@ -2,14 +2,14 @@
 
 Plugin for 1C:EDT 2025.2 that adds the **Открыть исходники** command to the EDT configuration navigator context menu.
 
-The command resolves the selected EDT model object to an Eclipse workspace resource through `IResourceLookup`, then reveals the resource folder inside the EDT navigator.
+The command resolves the selected EDT model object to an Eclipse workspace resource through `IResourceLookup`, then reveals the source folder in Project Explorer. For metadata object forms, it opens the specific form folder, for example `src/Documents/Document/Forms/ObjectForm`.
 
-## Local Environment
+## Target Platform
 
-- Tested API classpath: `1C:EDT 2025.2.6.4`
-- EDT installation: `C:/Users/Xelgo/AppData/Local/1C/1cedtstart/installations/1C_EDT 2025.2/1cedt`
-- EDT bundle pool: `C:/Users/Xelgo/.p2/pool`
-- Development IDE: `Eclipse для разработки плагинов 1C_EDT 2023-12`
+- Tested with: `1C:EDT 2025.2.6.4`
+- EDT target platform repository: `https://edt.1c.ru/downloads/releases/ruby/2025.2/`
+- Eclipse base repository: `https://download.eclipse.org/releases/2023-12/`
+- Target definition: `targets/default/default.target`
 
 ## Projects
 
@@ -18,8 +18,33 @@ The command resolves the selected EDT model object to an Eclipse workspace resou
 - `repositories/ru.xelgo.edt.opensources.repository` - p2 update site.
 - `targets/default/default.target` - target platform for EDT 2025.2.
 
-## First Check
+## Build
 
-The Java sources compile against the installed EDT 2025.2.6.4 `bundles.info` classpath.
+Requirements:
 
-Full Tycho build still requires Maven 3.9.4+ to be installed or added to PATH.
+- JDK 17
+- Maven 3.9.4+
+
+Build the p2 update site:
+
+```powershell
+mvn package -DskipTests
+```
+
+The installable update site archive is created at:
+
+```text
+repositories/ru.xelgo.edt.opensources.repository/target/ru.xelgo.edt.opensources.repository.zip
+```
+
+## Install
+
+In 1C:EDT:
+
+1. Open `Help -> Install New Software...`.
+2. Click `Add...`.
+3. Select the generated update site archive.
+4. Install `EDT Open Sources`.
+5. Restart EDT.
+
+The command appears in the configuration navigator context menu and can also be assigned a keyboard shortcut in `Window -> Preferences -> General -> Keys`.
