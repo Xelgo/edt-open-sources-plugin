@@ -43,8 +43,19 @@ In 1C:EDT:
 
 1. Open `Help -> Install New Software...`.
 2. Click `Add...`.
-3. Select the generated update site archive.
+3. Use this update site URL:
+
+   ```text
+   https://xelgo.github.io/edt-open-sources-plugin/
+   ```
+
 4. Install `EDT Open Sources`.
 5. Restart EDT.
 
 The command appears in the configuration navigator context menu and can also be assigned a keyboard shortcut in `Window -> Preferences -> General -> Keys`.
+
+You can also install from the generated ZIP archive:
+
+```text
+repositories/ru.xelgo.edt.opensources.repository/target/ru.xelgo.edt.opensources.repository.zip
+```
