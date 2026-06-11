@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="ru.xelgo.edt.opensources.feature">
+      <category name="ru.xelgo.edt.opensources.category"/>
+   </feature>
+   <category-def name="ru.xelgo.edt.opensources.category" label="EDT Open Sources"/>
+</site>
