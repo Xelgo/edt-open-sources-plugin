@@ -59,3 +59,9 @@ You can also install from the generated ZIP archive:
 ```text
 repositories/ru.xelgo.edt.opensources.repository/target/ru.xelgo.edt.opensources.repository.zip
 ```
+
+## Публикация на Infostart
+
+[![Infostart](https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg)](https://infostart.ru/1c/articles/2724058/)
+
+- Статья: [EDT Extension Tweaks: плагины, контекст расширений и гибкая доработка 1C:EDT](https://infostart.ru/1c/articles/2724058/)
